@@ -121,4 +121,7 @@
   <url><loc>https://retroverse.moswebgr.workers.dev/games/vilq-adventure/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://retroverse.moswebgr.workers.dev/games/xump-2-back-to-space/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://retroverse.moswebgr.workers.dev/games/zero-tolerance/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://retroverse.moswebgr.workers.dev/favorites/</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://retroverse.moswebgr.workers.dev/recently-added/</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://retroverse.moswebgr.workers.dev/about/</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
 </urlset>
