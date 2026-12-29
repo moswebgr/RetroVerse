@@ -1410,7 +1410,7 @@ $('#modalPlay').onclick=()=>{if(activeGame?.romUrl)startEmulator(activeGame.romU
 $('#closePlayer').onclick=()=>{$('#player').classList.remove('open');$('#game').innerHTML='';if(currentRomUrl?.startsWith('blob:'))URL.revokeObjectURL(currentRomUrl);currentRomUrl=null;if(emulatorScript){emulatorScript.remove();emulatorScript=null;}};
 $('#modalFav').onclick=()=>{if(!activeGame)return;favorites.has(activeGame.id)?favorites.delete(activeGame.id):favorites.add(activeGame.id);localStorage.setItem('rv-favorites',JSON.stringify([...favorites]));$('#modalFav').textContent=favorites.has(activeGame.id)?'♥ Remove from favorites':'♡ Add to favorites';render();toast(favorites.has(activeGame.id)?'Added to favorites':'Removed from favorites');};
 
-const routePath=location.pathname.replace(/\\/+$/,'')||'/';if(routePath==='/favorites')currentView='favorites';else if(routePath==='/recently-added')currentView='recent';
+const routePath=location.pathname.replace(/\/+$/,'')||'/';if(routePath==='/favorites')currentView='favorites';else if(routePath==='/recently-added')currentView='recent';
 render();
 const requestedGameId=Number(new URLSearchParams(location.search).get('game'));
 if(requestedGameId)openGame(requestedGameId);
