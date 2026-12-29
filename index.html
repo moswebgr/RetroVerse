@@ -39,7 +39,7 @@
     @media(max-width:1100px){:root{--sidebar:210px}.content{padding:26px}.topbar{padding:0 26px}.game-row{grid-template-columns:repeat(4,minmax(0,1fr))}.console-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media(max-width:760px){:root{--sidebar:0px}.sidebar{display:none}.main{margin-left:0}.topbar{height:64px;padding:0 17px;gap:12px}.mobile-brand{display:flex;align-items:center;gap:8px;font:700 17px 'Space Grotesk';white-space:nowrap}.mobile-brand b{color:var(--green2)}.mobile-brand .brand-mark{width:29px;height:29px;font-size:16px}.search{max-width:none}.search input{height:38px;font-size:11px}.search-icon{top:10px}.top-link{display:none}.top-actions{gap:9px}.avatar{width:30px;height:30px}.content{padding:18px 16px 50px}.stats{grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0 28px}.stat{padding:11px}.stat strong{font-size:15px}.console-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.console-card{min-height:88px;padding:12px 6px}.console-art{font-size:23px}.game-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 11px}.cover{height:132px}.section-title{font-size:17px}.footer{gap:12px;flex-direction:column}.game-meta strong{font-size:10px}.fav{opacity:1}}
     @media(max-width:390px){.mobile-brand{font-size:0}.mobile-brand .brand-mark{font-size:16px}.console-card strong{font-size:10px}}
-  </style>
+  .seo-directory{margin-top:44px}.seo-directory-links{display:flex;flex-wrap:wrap;gap:9px}.seo-directory-links a{display:inline-block;padding:8px 11px;background:#171d19;border:1px solid var(--line);border-radius:7px;color:#b4e878;font-size:11px}.seo-directory-links a:hover{border-color:#76b900;color:#fff}.game-detail-link{display:inline-block;margin:7px 2px 0;color:#a8d86c;font-size:10px;font-weight:700}.game-detail-link:hover{color:#fff}</style>
 </head>
 <body>
 <div class="app">
@@ -92,7 +92,7 @@
       </div></section>
       <section class="section" id="featuredSection"><div class="section-head"><div><h2 class="section-title" id="gamesHeading">Featured classics</h2><div class="section-sub" id="gamesSub">Hand-picked icons from gaming history</div></div><button class="see-all" id="viewAll">VIEW ALL GAMES →</button></div><div class="game-row" id="gameGrid"></div></section>
       <section class="section" id="popularSection"><div class="section-head"><div><h2 class="section-title">Arcade essentials</h2><div class="section-sub">The games that started it all</div></div><button class="see-all" data-view="all">SEE LIBRARY →</button></div><div class="game-row" id="arcadeGrid"></div></section>
-      <footer class="footer"><span>RETROVERSE</span></footer>
+      <section class="section seo-directory"><div class="section-head"><div><h2 class="section-title">Browse the RetroVerse library</h2><div class="section-sub">Explore games by platform and genre</div></div></div><div class="seo-directory-links"><a href="/games/">All games</a><a href="/platforms/">Platforms</a><a href="/genres/">Genres</a><a href="/platforms/nes/">NES</a><a href="/platforms/snes/">SNES</a><a href="/platforms/mega-drive/">Mega Drive</a><a href="/platforms/game-boy/">Game Boy</a><a href="/platforms/game-boy-advance/">Game Boy Advance</a><a href="/platforms/game-boy-color/">Game Boy Color</a><a href="/platforms/master-system/">Master System</a><a href="/platforms/game-gear/">Game Gear</a><a href="/genres/platformer/">Platformer</a><a href="/genres/adventure/">Adventure</a><a href="/genres/puzzle-platformer/">Puzzle platformer</a><a href="/genres/arcade/">Arcade</a><a href="/genres/arcade-shooter/">Arcade shooter</a><a href="/genres/action/">Action</a><a href="/genres/arcade-puzzle/">Arcade puzzle</a><a href="/genres/puzzle/">Puzzle</a><a href="/genres/homebrew/">Homebrew</a></div></section><footer class="footer"><span>RETROVERSE</span></footer>
     </div>
   </main>
 </div>
@@ -1410,6 +1410,8 @@ $('#closePlayer').onclick=()=>{$('#player').classList.remove('open');$('#game').
 $('#modalFav').onclick=()=>{if(!activeGame)return;favorites.has(activeGame.id)?favorites.delete(activeGame.id):favorites.add(activeGame.id);localStorage.setItem('rv-favorites',JSON.stringify([...favorites]));$('#modalFav').textContent=favorites.has(activeGame.id)?'♥ Remove from favorites':'♡ Add to favorites';render();toast(favorites.has(activeGame.id)?'Added to favorites':'Removed from favorites');};
 $('#aboutBtn').onclick=()=>toast('RetroVerse — a home for gaming legends.');
 render();
+const requestedGameId=Number(new URLSearchParams(location.search).get('game'));
+if(requestedGameId)openGame(requestedGameId);
 
 </script>
 </body>
