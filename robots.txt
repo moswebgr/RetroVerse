@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://retroverse.moswebgr.workers.dev/sitemap.xml
